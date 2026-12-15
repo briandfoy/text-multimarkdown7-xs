@@ -1,0 +1,36 @@
+#!/bin/sh
+# Run the tests on Ubuntu in the images that .github/workflows/linux.yml
+# uses, with Apple's container tool. Start its service first with
+# "container system start".
+#
+#	tools/test-ubuntu                # Perl 5.18, 5.40, and 5.42
+#	tools/test-ubuntu 40 42          # just these
+#	ARCH=amd64 tools/test-ubuntu 12  # the amd64 images that CI uses
+#
+# This sends the tracked files from the working tree, uncommitted
+# changes included, and builds from scratch in the container, so the
+# macOS build files here don't get in the way.
+
+cd "$(dirname "$0")/.." || exit 1
+
+versions="${*:-18 40 42}"
+arch="${ARCH:-arm64}"
+failed=""
+
+for v in $versions; do
+	echo "=== Perl 5.$v"
+	if git ls-files | tar -cf - -T - |
+		container run --rm -i --platform "linux/$arch" \
+			"ghcr.io/perlreview/5.$v-modules-$arch" \
+			sh -c 'mkdir /build && cd /build && tar -xf - &&
+				cpanm --notest --installdeps . &&
+				perl Makefile.PL && make test'
+	then
+		echo "=== Perl 5.$v: PASS"
+	else
+		echo "=== Perl 5.$v: FAIL"
+		failed="$failed 5.$v"
+	fi
+done
+
+[ -z "$failed" ] || { echo "Failed:$failed"; exit 1; }
