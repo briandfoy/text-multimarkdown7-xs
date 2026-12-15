@@ -9,7 +9,7 @@ our $VERSION   = '7.001';
 our @EXPORT_OK = qw(multimarkdown7);
 
 require XSLoader;
-XSLoader::load();
+XSLoader::load( __PACKAGE__, $VERSION );
 
 =encoding utf8
 
