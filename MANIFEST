@@ -1,6 +1,7 @@
 Changes
 lib/Text/MultiMarkdown7/XS.pm
-LICENSE
+LICENSE-Artistic
+LICENSE-MIT
 Makefile.PL
 MANIFEST
 MANIFEST.SKIP
