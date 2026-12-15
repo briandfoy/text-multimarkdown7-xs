@@ -17,7 +17,8 @@
 =head1 The Text::MultiMarkdown7::XS module
 
 This is the I<README> for the L<Text::MultiMarkdown7::XS> Perl module. It converts
-MultiMarkdown to HTML with the MultiMarkdown-7 C library.
+MultiMarkdown to HTML with the MultiMarkdown-7 C library by Fletcher
+T. Penney, L<https://github.com/fletcher/MultiMarkdown-7>.
 
 You're probably looking at this because you don't know where else to
 find what you're looking for. Read this once and you might never have
@@ -120,6 +121,11 @@ You might like to read L<brian's Guide to Solving Any Perl
 Problem|https://briandfoy.github.io/brians-guide-to-solving-any-perl-problem/>.
 
 =head2 Copyright and License
+
+The Perl wrapper, the Perl and XS code, is available under the
+Artistic License 2.0 (I<LICENSE-Artistic>). The original
+MultiMarkdown-7 C code in F<mmd7/> is available under the MIT
+license (I<LICENSE-MIT>).
 
 You should have received the I<LICENSE-Artistic> and I<LICENSE-MIT>
 files, but the license is also noted
