@@ -6,3 +6,4 @@ XS.c
 Makefile
 *.bs
 blib/
+plans/
