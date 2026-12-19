@@ -5,7 +5,7 @@ use warnings;
 use Carp qw(croak);
 use Exporter qw(import);
 
-our $VERSION   = '7.001';
+our $VERSION   = '7.002';
 our @EXPORT_OK = qw(multimarkdown7);
 
 require XSLoader;
