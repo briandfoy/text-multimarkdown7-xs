@@ -1,0 +1,81 @@
+# GitHub Actions FreeBSD config for Perl 5 modules, based on brian's
+# standard workflows
+# https://github.com/briandfoy/github_workflows
+# https://github.com/features/actions
+# This file is licensed under the Artistic License 2.0
+#
+# GitHub has no FreeBSD runners, so this starts a FreeBSD virtual machine
+# on an Ubuntu runner.
+# https://github.com/vmactions/freebsd-vm
+---
+name: freebsd
+
+# https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/using-concurrency
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref || github.run_id }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+on:
+    push:
+        branches:
+            - '**'
+            - '!**appveyor**'
+            - '!**circleci**'
+            - '!**linux**'
+            - '!**macos**'
+            - '!**notest**'
+            - '!**release**'
+            - '!**windows**'
+        tags-ignore:
+            # I tag release pushes but those should have already been tested
+            - 'release-*'
+        paths-ignore:
+            # list all the files which are irrelevant to the tests
+            # non-code, support files, docs, etc
+            - '.appveyor.yml'
+            - '.circleci'
+            - '.gitattributes'
+            - '.github/workflows/linux.yml'
+            - '.github/workflows/macos.yml'
+            - '.github/workflows/release.yml'
+            - '.github/workflows/windows.yml'
+            - '.gitignore'
+            - '.releaserc'
+            - 'Changes'
+            - 'LICENSE'
+            - 'README.pod'
+            - 'README.md'
+            - 'SECURITY.md'
+    pull_request:
+
+jobs:
+    perl:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+# Everything in "prepare" and "run" happens inside the virtual machine.
+# The C compiler is already there because it's part of the base system.
+            - name: Build and test in FreeBSD
+              uses: vmactions/freebsd-vm@v1
+              with:
+                copyback: false
+                prepare: |
+                    set -e
+                    export ASSUME_ALWAYS_YES=yes
+                    pkg update -f
+                    pkg install perl5 p5-App-cpanminus
+# This uses FreeBSD's own make rather than gmake, because that's what
+# CPAN clients use there.
+                run: |
+                    set -e
+                    freebsd-version
+                    cc --version
+                    perl -V
+                    cpanm --notest --installdeps --with-suggests --with-recommends .
+                    perl Makefile.PL
+                    make
+                    make test
+                    make disttest
