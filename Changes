@@ -1,5 +1,10 @@
 Revision history for Perl module Text::MultiMarkdown7::XS
 
+7.003 2026-12-19T12:33:21Z
+	* Build on FreeBSD, which doesn't define two of the names that the
+	MultiMarkdown-7 library uses. OpenBSD and NetBSD get the same fix,
+	but it's untested there.
+
 7.002 2026-12-19T11:17:50Z
 	* Security: a NUL in a link or image title could put other memory
 	from the process in the HTML. NULs in the text are now replaced
