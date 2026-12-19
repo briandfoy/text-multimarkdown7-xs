@@ -85,8 +85,6 @@ reflect the state of the main repo and exist only for redundancy:
 
 =item * L<https://bitbucket.com/briandfoy/text-multimarkdown7-xs>
 
-=item * L<https://codeberg.org/briandfoy/text-multimarkdown7-xs>
-
 =item * L<https://gitlab.com/briandfoy/text-multimarkdown7-xs>
 
 =back
