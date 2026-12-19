@@ -174,6 +174,9 @@ sub multimarkdown7 {
 		if defined $args and ref $args ne 'HASH';
 
 	my $bytes = $text;
+	# The library's string copies stop at a NUL, but it remembers the
+	# full length and reads past the copy.
+	$bytes =~ s/\0/\x{FFFD}/g;
 	utf8::encode( $bytes );
 
 	my $result = _convert( $bytes, _options( %{ $args || {} } ) );
